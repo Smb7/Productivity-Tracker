@@ -10,8 +10,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/activity-sessions")
-@CrossOrigin(origins = {"http://localhost:4200", "http://localhost"})
+@RequestMapping("/api/sessions")
+@CrossOrigin("*")
 public class ActivitySessionController {
 
     private final ActivitySessionService activitySessionService;
@@ -21,13 +21,15 @@ public class ActivitySessionController {
         this.activitySessionService = activitySessionService;
     }
 
+    @GetMapping("/today")
+    public List<ActivitySession> getTodaySessions() {
+        // The server automatically calculates today's date
+        java.time.LocalDate today = java.time.LocalDate.now();
+        return activitySessionService.getActivitySessionsByDay(today);
+    }
+
     @PostMapping
     public ActivitySession saveActivitySession(@RequestBody ActivitySession activitySession) {
         return activitySessionService.saveActivitySession(activitySession);
-    }
-
-    @GetMapping
-    public List<ActivitySession> getActivitySessionsByDay(@RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
-        return activitySessionService.getActivitySessionsByDay(date);
     }
 }

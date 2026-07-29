@@ -1,0 +1,35 @@
+<div style="font-family: sans-serif; max-width: 800px; margin: auto;">
+
+  <!-- Aggregate Summary Section -->
+  <div style="background-color: #f3f4f6; padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+    <h2 style="margin-top: 0;">Total Time by Category</h2>
+    <ul style="list-style-type: none; padding: 0;">
+      <li *ngFor="let item of summary | keyvalue" style="font-size: 1.1rem; margin-bottom: 0.5rem;">
+        <strong>{{ item.key }}:</strong> {{ item.value }} minutes
+      </li>
+    </ul>
+    <div *ngIf="(summary | keyvalue).length === 0" style="color: #6b7280;">
+      No activities logged yet today.
+    </div>
+  </div>
+
+  <!-- Session History Table -->
+  <h2>Session History</h2>
+  <table style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead>
+    <tr style="border-bottom: 2px solid #e5e7eb;">
+      <th style="padding: 0.75rem;">Activity</th>
+      <th style="padding: 0.75rem;">Category</th>
+      <th style="padding: 0.75rem;">Duration</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let session of sessions" style="border-bottom: 1px solid #e5e7eb;">
+      <td style="padding: 0.75rem;">{{ session.activityName }}</td>
+      <td style="padding: 0.75rem;">{{ session.category }}</td>
+      <td style="padding: 0.75rem;">{{ session.durationMinutes }} min</td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
