@@ -1,13 +1,12 @@
 import { TestBed } from '@angular/core/testing';
+import { ActivityTrackerService } from './activity-tracker';
 
-import { ActivityTracker } from './activity-tracker';
-
-describe('ActivityTracker', () => {
-  let service: ActivityTracker;
+describe('ActivityTrackerService', () => {
+  let service: ActivityTrackerService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ActivityTracker);
+    service = TestBed.inject(ActivityTrackerService);
   });
 
   it('should be created', () => {
