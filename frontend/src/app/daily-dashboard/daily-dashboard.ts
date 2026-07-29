@@ -20,6 +20,11 @@ export class DailyDashboardComponent implements OnInit {
     this.fetchSessions();
   }
 
+  // Helper function to allow looping through object keys in the HTML template
+  objectKeys(obj: any): string[] {
+    return Object.keys(obj);
+  }
+
   fetchSessions(): void {
     this.activityTrackerService.getTodaySessions().subscribe((data: ActivitySession[]) => {
       this.sessions = data;
@@ -30,10 +35,11 @@ export class DailyDashboardComponent implements OnInit {
   calculateSummary(): void {
     this.summary = {};
     this.sessions.forEach(session => {
+      const minutes = session.durationMinutes || 0;
       if (this.summary[session.category]) {
-        this.summary[session.category] += session.durationMinutes;
+        this.summary[session.category] += minutes;
       } else {
-        this.summary[session.category] = session.durationMinutes;
+        this.summary[session.category] = minutes;
       }
     });
   }
